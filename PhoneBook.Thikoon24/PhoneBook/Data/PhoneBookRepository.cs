@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
 namespace PhoneBook.Data;
+
 internal class PhoneBookRepository
 {
     private readonly DbContextOptions _options;
@@ -9,4 +10,3 @@ internal class PhoneBookRepository
         _options = options;
     }
 }
-
