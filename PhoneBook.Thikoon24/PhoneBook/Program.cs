@@ -1,8 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using PhoneBook.Controllers;
 using PhoneBook.Data;
+using PhoneBook.Models;
+using PhoneBook.Services;
 using PhoneBook.UI;
+using Spectre.Console;
 
 var configuration = new ConfigurationBuilder()
     .SetBasePath(AppContext.BaseDirectory)
@@ -10,14 +12,18 @@ var configuration = new ConfigurationBuilder()
     .Build();
 
 var connectionString = configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Missing PhoneBook connection string.");
+    ?? throw new InvalidOperationException(
+        "Missing connection string 'DefaultConnection' in appsettings.json.");
 
 var options = new DbContextOptionsBuilder<PhoneBookContext>()
     .UseSqlServer(connectionString)
     .Options;
 
+var context = new PhoneBookContext(options);
+await context.Database.MigrateAsync();
+
 var repository = new PhoneBookRepository(options);
-var controller = new PhoneBookController(repository);
-var menuHandler = new MenuHandler(controller);
+var service = new PhoneBookService(repository);
+var menuHandler = new MenuHandler(service);
 
 await menuHandler.RunAsync();

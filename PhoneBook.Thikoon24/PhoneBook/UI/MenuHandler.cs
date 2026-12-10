@@ -1,14 +1,10 @@
-﻿using PhoneBook.Controllers;
+﻿using PhoneBook.Services;
 
 namespace PhoneBook.UI;
 
-internal class MenuHandler
+internal class MenuHandler(PhoneBookService phoneBookController)
 {
-    private readonly PhoneBookController _phoneBookController;
-    public MenuHandler(PhoneBookController phoneBookController)
-    {
-        _phoneBookController = phoneBookController;
-    }
+    private readonly PhoneBookService _phoneBookController = phoneBookController;
 
     public async Task RunAsync()
     {
