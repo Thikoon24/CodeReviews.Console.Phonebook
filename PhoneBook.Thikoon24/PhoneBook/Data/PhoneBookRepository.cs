@@ -30,7 +30,7 @@ internal class PhoneBookRepository(DbContextOptions<PhoneBookContext> options)
         return await db.Contacts.FindAsync(id);
     }
 
-    public async Task<bool> UpdateContactById(Contact updatedContact)
+    public async Task<bool> UpdateContactAsync(Contact updatedContact)
     {
         using var db = new PhoneBookContext(_options);
 
@@ -47,7 +47,7 @@ internal class PhoneBookRepository(DbContextOptions<PhoneBookContext> options)
         return true;
     }
 
-    public async Task<bool> DeleteContactById(int id)
+    public async Task<bool> DeleteContactByIdAsync(int id)
     {
         using var db = new PhoneBookContext(_options);
 
@@ -60,5 +60,12 @@ internal class PhoneBookRepository(DbContextOptions<PhoneBookContext> options)
 
         await db.SaveChangesAsync();
         return true;
+    }
+
+    public async Task<bool> EmailExistsAsync(string email, int? excludingContactId = null)
+    {
+        using var db = new PhoneBookContext(_options);
+
+        return await db.Contacts.AnyAsync(contact => contact.Email == email && (!excludingContactId.HasValue || contact.ContactId != excludingContactId.Value));
     }
 }
